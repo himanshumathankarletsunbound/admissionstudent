@@ -3,14 +3,15 @@
 import { FormEvent, useEffect, useMemo, useState } from 'react'
 import { Award, ExternalLink, LogOut, MailPlus, Pencil, Plus, Trash2, Upload, Users, X } from 'lucide-react'
 import { createClient } from '@/lib/supabase/client'
-import type { Admission, AllowedAdmin } from '@/lib/types'
+import type { Admission, AllowedAdmin, SummerProgramAdmission } from '@/lib/types'
 import { countries, countryFlag } from '@/lib/countries'
+import { SummerProgramAdmin } from '@/components/summer-program-admin'
 
 type UniversityOption = { name: string; location: string; logo_url: string | null }
 
 const blank = { student_name: '', country: '', university_location: '', university: '', university_logo_url: '', admission_screenshot_url: '', program: '', has_scholarship: false, scholarship_name: '', scholarship_amount: '', admission_year: new Date().getFullYear() }
 
-export function AdminDashboard({ initialAdmissions, initialAdmins }: { initialAdmissions: Admission[]; initialAdmins: AllowedAdmin[] }) {
+export function AdminDashboard({ initialAdmissions, initialAdmins, initialSummerAdmissions }: { initialAdmissions: Admission[]; initialAdmins: AllowedAdmin[]; initialSummerAdmissions: SummerProgramAdmission[] }) {
   const [items, setItems] = useState(initialAdmissions)
   const [admins, setAdmins] = useState(initialAdmins)
   const [approvedEmail, setApprovedEmail] = useState('')
@@ -82,6 +83,7 @@ export function AdminDashboard({ initialAdmissions, initialAdmins }: { initialAd
         </form>
         <section className="records"><div className="records-head"><h2>Published records</h2><span>{items.length} total</span></div>{items.map(item => <article className="record" key={item.id}><div><strong>{item.student_name}</strong><p>{item.university} · {item.university_location}{item.has_scholarship ? ` · Scholarship: ${item.scholarship_name} (${item.scholarship_amount})` : ''}</p></div><div className="record-actions">{item.admission_screenshot_url && <a className="record-view" href={item.admission_screenshot_url} target="_blank" rel="noreferrer"><ExternalLink size={16}/> View</a>}<button onClick={() => edit(item)} aria-label="Edit admission"><Pencil size={17}/> Edit</button><button onClick={() => remove(item.id)} aria-label="Delete admission"><Trash2 size={17}/></button></div></article>)}{!items.length && <p className="empty">No admissions published yet.</p>}</section>
       </div>
+      <SummerProgramAdmin initialAdmissions={initialSummerAdmissions} />
       <section className="users-card"><div><p className="eyebrow">ACCESS CONTROL</p><h2><Users size={20}/> Approved Google users</h2><p className="muted">Only these email addresses may access the admin dashboard.</p></div><form className="email-add" onSubmit={addAdmin}><input type="email" required value={approvedEmail} onChange={event => setApprovedEmail(event.target.value)} placeholder="name@company.com"/><button className="primary"><MailPlus size={16}/> Give access</button></form><div className="approved-list">{admins.map(admin => <div className="record" key={admin.email}><strong>{admin.email}</strong><button onClick={() => removeAdmin(admin.email)} aria-label="Remove admin access"><Trash2 size={17}/></button></div>)}</div></section>
     </div>
   </main>

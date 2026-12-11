@@ -25,3 +25,14 @@ export type University = {
   created_at: string
   updated_at: string
 }
+
+export type SummerProgramAdmission = {
+  id: string
+  student_name: string
+  country: string
+  grade: string
+  summer_program: string
+  summer_program_country: string
+  attendance_type: 'Resident' | 'Online'
+  created_at: string
+}
