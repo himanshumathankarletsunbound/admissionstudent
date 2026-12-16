@@ -36,3 +36,14 @@ export type SummerProgramAdmission = {
   attendance_type: 'Resident' | 'Online'
   created_at: string
 }
+
+export type CompetitionAdmission = {
+  id: string
+  student_name: string
+  country: string
+  grade: string
+  competition: string
+  competition_country: string
+  result_award: string
+  created_at: string
+}
