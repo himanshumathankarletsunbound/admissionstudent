@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 
-type Section = 'university' | 'summer'
+type Section = 'university' | 'summer' | 'competition'
 
 export function HeroProgramToggle() {
   const [active, setActive] = useState<Section>('university')
@@ -13,5 +13,6 @@ export function HeroProgramToggle() {
   return <div className="hero-program-toggle" aria-label="Admission result type">
     <button className={active === 'university' ? 'active' : ''} onClick={() => select('university')}>University admits</button>
     <button className={active === 'summer' ? 'active' : ''} onClick={() => select('summer')}>Summer program admits</button>
+    <button className={active === 'competition' ? 'active' : ''} onClick={() => select('competition')}>Competition</button>
   </div>
 }
