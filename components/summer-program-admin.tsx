@@ -1,10 +1,11 @@
 'use client'
 
 import { FormEvent, useState } from 'react'
-import { Pencil, Plus, Trash2, X } from 'lucide-react'
+import { Download, Pencil, Plus, Trash2, X } from 'lucide-react'
 import { createClient } from '@/lib/supabase/client'
 import type { SummerProgramAdmission } from '@/lib/types'
 import { countries, countryFlag } from '@/lib/countries'
+import { downloadExcelWorkbook, mapSummerToExcel, SUMMER_HEADERS } from '@/lib/export-excel'
 
 type SummerForm = { student_name: string; country: string; grade: string; summer_program: string; summer_program_country: string; attendance_type: 'Resident' | 'Online' }
 const blank: SummerForm = { student_name: '', country: '', grade: '', summer_program: '', summer_program_country: '', attendance_type: 'Resident' }
@@ -36,6 +37,9 @@ export function SummerProgramAdmin({ initialAdmissions }: { initialAdmissions: S
     setEditingId(null); setForm(blank); setMessage(editingId ? 'Summer program admission updated.' : 'Summer program admission published.')
   }
   async function remove(id: string) { if (!confirm('Remove this summer program admission?')) return; const { error } = await supabase.from('summer_program_admissions').delete().eq('id', id); if (error) setMessage(error.message); else setItems(current => current.filter(item => item.id !== id)) }
+  function downloadExcel() {
+    downloadExcelWorkbook([{ name: 'Summer Program', rows: mapSummerToExcel(items), headers: SUMMER_HEADERS }], 'summer-program-admits.xlsx')
+  }
 
   return <section className="summer-admin-section">
     <div className="summer-admin-heading"><div><p className="eyebrow">SUMMER PROGRAM ADMITS</p><h2>Manage summer program admissions</h2><p className="muted">These records appear under the Summer program admits button on the public page.</p></div></div>
@@ -50,7 +54,7 @@ export function SummerProgramAdmin({ initialAdmissions }: { initialAdmissions: S
         <label>Resident or online<select value={form.attendance_type} onChange={event => setForm({ ...form, attendance_type: event.target.value as 'Resident' | 'Online' })}><option>Resident</option><option>Online</option></select></label>
         {message && <p className="status">{message}</p>}<button className="primary" disabled={saving}>{saving ? 'Saving…' : editingId ? 'Save changes' : 'Publish summer admission'}</button>{editingId && <button className="cancel-edit" type="button" onClick={cancel}><X size={16}/> Cancel editing</button>}
       </form>
-      <section className="records"><div className="records-head"><h2>Published summer records</h2><span>{items.length} total</span></div>{items.map(item => <article className="record" key={item.id}><div><strong>{item.student_name}</strong><p>{item.summer_program} · {item.summer_program_country} · {item.attendance_type}</p></div><div className="record-actions"><button onClick={() => edit(item)} aria-label="Edit summer program admission"><Pencil size={17}/> Edit</button><button onClick={() => remove(item.id)} aria-label="Delete summer program admission"><Trash2 size={17}/></button></div></article>)}{!items.length && <p className="empty">No summer program admissions published yet.</p>}</section>
+      <section className="records"><div className="records-head"><h2>Published summer records</h2><div style={{ display: 'flex', alignItems: 'center', gap: 12 }}><span>{items.length} total</span><button type="button" className="plain-btn" onClick={downloadExcel}><Download size={15}/> Download Excel</button></div></div>{items.map(item => <article className="record" key={item.id}><div><strong>{item.student_name}</strong><p>{item.summer_program} · {item.summer_program_country} · {item.attendance_type}</p></div><div className="record-actions"><button onClick={() => edit(item)} aria-label="Edit summer program admission"><Pencil size={17}/> Edit</button><button onClick={() => remove(item.id)} aria-label="Delete summer program admission"><Trash2 size={17}/></button></div></article>)}{!items.length && <p className="empty">No summer program admissions published yet.</p>}</section>
     </div>
   </section>
 }

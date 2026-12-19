@@ -1,10 +1,11 @@
 'use client'
 
 import { FormEvent, useEffect, useMemo, useState } from 'react'
-import { Award, ExternalLink, LogOut, MailPlus, Pencil, Plus, Trash2, Upload, Users, X } from 'lucide-react'
+import { Award, Download, ExternalLink, LogOut, MailPlus, Pencil, Plus, Trash2, Upload, Users, X } from 'lucide-react'
 import { createClient } from '@/lib/supabase/client'
 import type { Admission, AllowedAdmin, CompetitionAdmission, SummerProgramAdmission } from '@/lib/types'
 import { countries, countryFlag } from '@/lib/countries'
+import { ADMISSION_HEADERS, COMPETITION_HEADERS, downloadExcelWorkbook, mapAdmissionsToExcel, mapCompetitionsToExcel, mapSummerToExcel, SUMMER_HEADERS } from '@/lib/export-excel'
 import { SummerProgramAdmin } from '@/components/summer-program-admin'
 import { CompetitionAdmin } from '@/components/competition-admin'
 
@@ -59,9 +60,25 @@ export function AdminDashboard({ initialAdmissions, initialAdmins, initialSummer
   async function addAdmin(event: FormEvent) { event.preventDefault(); const email = approvedEmail.trim().toLowerCase(); const { data, error } = await supabase.from('allowed_admin_emails').insert({ email }).select().single(); if (error) setMessage(error.message); else { setAdmins([...admins, data as AllowedAdmin]); setApprovedEmail(''); setMessage(`${email} can now sign in with Google.`) } }
   async function removeAdmin(email: string) { if (!confirm(`Remove ${email}'s admin access?`)) return; const { error } = await supabase.from('allowed_admin_emails').delete().eq('email', email); if (error) setMessage(error.message); else setAdmins(admins.filter(admin => admin.email !== email)) }
   async function logout() { await supabase.auth.signOut(); location.href = '/' }
+  async function downloadAllExcel() {
+    const [{ data: admData, error: admErr }, { data: sumData, error: sumErr }, { data: compData, error: compErr }] = await Promise.all([
+      supabase.from('admissions').select('*').order('created_at', { ascending: false }),
+      supabase.from('summer_program_admissions').select('*').order('created_at', { ascending: false }),
+      supabase.from('competition_admissions').select('*').order('created_at', { ascending: false }),
+    ])
+    if (admErr || sumErr || compErr) { setMessage((admErr || sumErr || compErr)?.message || 'Could not export Excel.'); return }
+    downloadExcelWorkbook([
+      { name: 'University Admits', rows: mapAdmissionsToExcel((admData || []) as Admission[]), headers: ADMISSION_HEADERS },
+      { name: 'Summer Program', rows: mapSummerToExcel((sumData || []) as SummerProgramAdmission[]), headers: SUMMER_HEADERS },
+      { name: 'Competition', rows: mapCompetitionsToExcel((compData || []) as CompetitionAdmission[]), headers: COMPETITION_HEADERS },
+    ], 'admit-ledger-data.xlsx')
+  }
+  function downloadAdmissionsExcel() {
+    downloadExcelWorkbook([{ name: 'University Admits', rows: mapAdmissionsToExcel(items), headers: ADMISSION_HEADERS }], 'university-admits.xlsx')
+  }
 
   return <main className="admin-page">
-    <nav><a className="brand" href="/"><span>AL</span> Lets Unbound</a><div className="admin-nav-actions"><a className="plain-btn" href="/admin/colleges">College list</a><button className="plain-btn" onClick={logout}><LogOut size={17}/> Sign out</button></div></nav>
+    <nav><a className="brand" href="/"><span>AL</span> Lets Unbound</a><div className="admin-nav-actions"><button type="button" className="plain-btn" onClick={downloadAllExcel}><Download size={17}/> Download Excel</button><a className="plain-btn" href="/admin/colleges">College list</a><button className="plain-btn" onClick={logout}><LogOut size={17}/> Sign out</button></div></nav>
     <div className="admin-content">
       <div><p className="eyebrow">ADMIN DASHBOARD</p><h1>Manage admissions</h1><p className="muted">Add a student record and it will appear on the public dashboard immediately.</p></div>
       <div className="admin-layout">
@@ -82,7 +99,7 @@ export function AdminDashboard({ initialAdmissions, initialAdmins, initialSummer
           <fieldset className="scholarship-field"><legend><Award size={17}/> Scholarship</legend><label className="toggle-control"><span><strong>Got scholarship?</strong><small>Show this achievement on the public dashboard.</small></span><input type="checkbox" checked={form.has_scholarship} onChange={event => setForm({ ...form, has_scholarship: event.target.checked, scholarship_name: event.target.checked ? form.scholarship_name : '', scholarship_amount: event.target.checked ? form.scholarship_amount : '' })}/><i aria-hidden="true" /></label>{form.has_scholarship && <div className="two-cols"><label>Scholarship name<input required value={form.scholarship_name} onChange={event => setForm({ ...form, scholarship_name: event.target.value })} placeholder="e.g. Merit Scholarship" /></label><label>Scholarship amount<input type="number" min="0" step="0.01" required value={form.scholarship_amount} onChange={event => setForm({ ...form, scholarship_amount: event.target.value })} placeholder="e.g. 25000" /></label></div>}</fieldset>
           {message && <p className="status">{message}</p>}<button className="primary" disabled={saving}>{saving ? 'Saving…' : editingId ? 'Save changes' : 'Publish admission'}</button>{editingId && <button className="cancel-edit" type="button" onClick={cancelEdit}><X size={16}/> Cancel editing</button>}
         </form>
-        <section className="records"><div className="records-head"><h2>Published records</h2><span>{items.length} total</span></div>{items.map(item => <article className="record" key={item.id}><div><strong>{item.student_name}</strong><p>{item.university} · {item.university_location}{item.has_scholarship ? ` · Scholarship: ${item.scholarship_name} (${item.scholarship_amount})` : ''}</p></div><div className="record-actions">{item.admission_screenshot_url && <a className="record-view" href={item.admission_screenshot_url} target="_blank" rel="noreferrer"><ExternalLink size={16}/> View</a>}<button onClick={() => edit(item)} aria-label="Edit admission"><Pencil size={17}/> Edit</button><button onClick={() => remove(item.id)} aria-label="Delete admission"><Trash2 size={17}/></button></div></article>)}{!items.length && <p className="empty">No admissions published yet.</p>}</section>
+        <section className="records"><div className="records-head"><h2>Published records</h2><div style={{ display: 'flex', alignItems: 'center', gap: 12 }}><span>{items.length} total</span><button type="button" className="plain-btn" onClick={downloadAdmissionsExcel}><Download size={15}/> Download Excel</button></div></div>{items.map(item => <article className="record" key={item.id}><div><strong>{item.student_name}</strong><p>{item.university} · {item.university_location}{item.has_scholarship ? ` · Scholarship: ${item.scholarship_name} (${item.scholarship_amount})` : ''}</p></div><div className="record-actions">{item.admission_screenshot_url && <a className="record-view" href={item.admission_screenshot_url} target="_blank" rel="noreferrer"><ExternalLink size={16}/> View</a>}<button onClick={() => edit(item)} aria-label="Edit admission"><Pencil size={17}/> Edit</button><button onClick={() => remove(item.id)} aria-label="Delete admission"><Trash2 size={17}/></button></div></article>)}{!items.length && <p className="empty">No admissions published yet.</p>}</section>
       </div>
       <SummerProgramAdmin initialAdmissions={initialSummerAdmissions} />
       <CompetitionAdmin initialAdmissions={initialCompetitionAdmissions} />

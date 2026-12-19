@@ -1,10 +1,11 @@
 'use client'
 
 import { FormEvent, useState } from 'react'
-import { Pencil, Plus, Trash2, X } from 'lucide-react'
+import { Download, Pencil, Plus, Trash2, X } from 'lucide-react'
 import { createClient } from '@/lib/supabase/client'
 import type { CompetitionAdmission } from '@/lib/types'
 import { countries, countryFlag } from '@/lib/countries'
+import { COMPETITION_HEADERS, downloadExcelWorkbook, mapCompetitionsToExcel } from '@/lib/export-excel'
 
 type CompetitionForm = { student_name: string; country: string; grade: string; competition: string; competition_country: string; result_award: string }
 const blank: CompetitionForm = { student_name: '', country: '', grade: '', competition: '', competition_country: '', result_award: '' }
@@ -36,6 +37,9 @@ export function CompetitionAdmin({ initialAdmissions }: { initialAdmissions: Com
     setEditingId(null); setForm(blank); setMessage(editingId ? 'Competition record updated.' : 'Competition record published.')
   }
   async function remove(id: string) { if (!confirm('Remove this competition record?')) return; const { error } = await supabase.from('competition_admissions').delete().eq('id', id); if (error) setMessage(error.message); else setItems(current => current.filter(item => item.id !== id)) }
+  function downloadExcel() {
+    downloadExcelWorkbook([{ name: 'Competition', rows: mapCompetitionsToExcel(items), headers: COMPETITION_HEADERS }], 'competition-records.xlsx')
+  }
 
   return <section className="summer-admin-section">
     <div className="summer-admin-heading"><div><p className="eyebrow">COMPETITION</p><h2>Manage competition records</h2><p className="muted">These records appear under the Competition button on the public page.</p></div></div>
@@ -50,7 +54,7 @@ export function CompetitionAdmin({ initialAdmissions }: { initialAdmissions: Com
         <label>Result / award<input required value={form.result_award} onChange={event => setForm({ ...form, result_award: event.target.value })} placeholder="e.g. Gold Medal / Finalist" /></label>
         {message && <p className="status">{message}</p>}<button className="primary" disabled={saving}>{saving ? 'Saving…' : editingId ? 'Save changes' : 'Publish competition record'}</button>{editingId && <button className="cancel-edit" type="button" onClick={cancel}><X size={16}/> Cancel editing</button>}
       </form>
-      <section className="records"><div className="records-head"><h2>Published competition records</h2><span>{items.length} total</span></div>{items.map(item => <article className="record" key={item.id}><div><strong>{item.student_name}</strong><p>{item.competition} · {item.competition_country} · {item.result_award}</p></div><div className="record-actions"><button onClick={() => edit(item)} aria-label="Edit competition record"><Pencil size={17}/> Edit</button><button onClick={() => remove(item.id)} aria-label="Delete competition record"><Trash2 size={17}/></button></div></article>)}{!items.length && <p className="empty">No competition records published yet.</p>}</section>
+      <section className="records"><div className="records-head"><h2>Published competition records</h2><div style={{ display: 'flex', alignItems: 'center', gap: 12 }}><span>{items.length} total</span><button type="button" className="plain-btn" onClick={downloadExcel}><Download size={15}/> Download Excel</button></div></div>{items.map(item => <article className="record" key={item.id}><div><strong>{item.student_name}</strong><p>{item.competition} · {item.competition_country} · {item.result_award}</p></div><div className="record-actions"><button onClick={() => edit(item)} aria-label="Edit competition record"><Pencil size={17}/> Edit</button><button onClick={() => remove(item.id)} aria-label="Delete competition record"><Trash2 size={17}/></button></div></article>)}{!items.length && <p className="empty">No competition records published yet.</p>}</section>
     </div>
   </section>
 }
