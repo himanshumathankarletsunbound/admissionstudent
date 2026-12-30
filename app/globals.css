@@ -103,7 +103,8 @@
 .cs-ib-card span { font: 500 12.5px/1.35 'DM Sans', sans-serif; color: #e9ecfc; }
 
 /* Summers Timeline */
-.cs-timeline { display: grid; gap: 16px; position: relative; max-width: 960px; }
+.cs-summers-section .cs-section-head { text-align: center; }
+.cs-timeline { display: grid; gap: 16px; position: relative; max-width: 960px; margin: 0 auto; }
 .cs-timeline::before { content: ''; position: absolute; left: 112px; top: 24px; bottom: 24px; width: 3px; background: #f5bd00; }
 .cs-tl-row { display: grid; grid-template-columns: 82px 60px minmax(0, 1fr); gap: 14px; align-items: center; position: relative; }
 .cs-tl-date { text-align: right; display: grid; gap: 2px; }

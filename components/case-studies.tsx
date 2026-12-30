@@ -11,7 +11,6 @@ import {
   MessageCircle,
   Search,
   Trophy,
-  User,
   Users,
 } from 'lucide-react'
 
@@ -266,9 +265,6 @@ export function CaseStudiesSection() {
 
           <aside className="cs-profile-card">
             <div className="cs-profile-head">
-              <div className="cs-profile-avatar">
-                <User size={32} />
-              </div>
               <div>
                 <strong>Shivane K.</strong>
                 <span>Class of 2027</span>
@@ -428,7 +424,7 @@ export function CaseStudiesSection() {
       </section>
 
       {/* LEARNING BEYOND SCHOOL */}
-      <section className="cs-section cs-section-alt" id="cs-summers">
+      <section className="cs-section cs-section-alt cs-summers-section" id="cs-summers">
         <div className="cs-section-head">
           <p className="cs-eyebrow">Learning beyond school</p>
           <h3>Summers that tested his interests</h3>
