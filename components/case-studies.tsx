@@ -17,14 +17,14 @@ import {
 } from 'lucide-react'
 
 const navSections = [
-  { id: 'cs-page-1', label: '01 Overview' },
-  { id: 'cs-page-2', label: '02 Our Strategy' },
-  { id: 'cs-page-3', label: '03 The Solution' },
-  { id: 'cs-page-4', label: '04 Summers' },
-  { id: 'cs-page-5', label: '05 Beyond Classroom' },
-  { id: 'cs-page-6', label: '06 Transformation' },
-  { id: 'cs-page-7', label: '07 The Result' },
-  { id: 'cs-page-8', label: '08 In Conversation' },
+  { id: 'cs-overview', label: 'Overview' },
+  { id: 'cs-strategy', label: 'Strategy' },
+  { id: 'cs-solution', label: 'Solution' },
+  { id: 'cs-summers', label: 'Summers' },
+  { id: 'cs-extracurriculars', label: 'Extracurriculars' },
+  { id: 'cs-transformation', label: 'Transformation' },
+  { id: 'cs-result', label: 'Results' },
+  { id: 'cs-conversation', label: 'Q&A' },
 ]
 
 const strategySteps = [
@@ -217,28 +217,8 @@ const interviewQuestions = [
   'What would you tell students who feel uncertain about their academic scores or are struggling to identify what makes their profile stand out?',
 ]
 
-function PageHeader({ label }: { label: string }) {
-  return (
-    <div className="cs-page-head">
-      <div className="cs-brand-pill">
-        <img src="/lets-unbound-logo.webp" alt="Lets Unbound" />
-      </div>
-      <span className="cs-page-tag">{label}</span>
-    </div>
-  )
-}
-
-function PageFooter({ page }: { page: number }) {
-  return (
-    <div className="cs-page-foot">
-      <span>Lets Unbound • Sample case study • Some details are illustrative and to be confirmed</span>
-      <span>{page} / 8</span>
-    </div>
-  )
-}
-
 export function CaseStudiesSection() {
-  const [activeJump, setActiveJump] = useState('cs-page-1')
+  const [activeJump, setActiveJump] = useState('cs-overview')
 
   function jumpTo(id: string) {
     setActiveJump(id)
@@ -246,10 +226,10 @@ export function CaseStudiesSection() {
   }
 
   return (
-    <div className="cs-wrapper">
-      <div className="cs-toolbar">
-        <div className="cs-toolbar-meta">
-          <span className="cs-toolbar-badge">CASE STUDY · FALL 2027</span>
+    <div className="cs-site">
+      <div className="cs-subnav">
+        <div className="cs-subnav-title">
+          <span className="cs-toolbar-badge">STUDENT CASE STUDY · FALL 2027</span>
           <strong>Shivane K. — From Curious Student to Young Entrepreneur</strong>
         </div>
         <nav className="cs-jump-nav" aria-label="Case study sections">
@@ -266,29 +246,27 @@ export function CaseStudiesSection() {
         </nav>
       </div>
 
-      <div className="cs-pages">
-        {/* PAGE 1 / 8 */}
-        <article className="cs-page" id="cs-page-1">
-          <PageHeader label="STUDENT SUCCESS STORY | FALL 2027" />
+      {/* OVERVIEW */}
+      <section className="cs-section" id="cs-overview">
+        <div className="cs-hero-banner">
+          <span className="cs-ring-decor" aria-hidden="true" />
+          <p className="cs-hero-eyebrow">STUDENT SUCCESS STORY · FALL 2027</p>
+          <h2>From Curious Student to Young Entrepreneur</h2>
+          <p className="cs-hero-sub">
+            How an IB student in Chennai connected research, ventures and leadership into one application.
+          </p>
+        </div>
 
-          <div className="cs-hero-banner">
-            <span className="cs-ring-decor" aria-hidden="true" />
-            <p className="cs-hero-eyebrow">STUDENT SUCCESS STORY</p>
-            <h2>From Curious Student to Young Entrepreneur</h2>
-            <p className="cs-hero-sub">
-              How an IB student in Chennai connected research, ventures and leadership into one application.
+        <div className="cs-p1-grid">
+          <div className="cs-p1-left">
+            <p className="cs-eyebrow">The starting point</p>
+            <h3>Many interests in search of one story</h3>
+            <p className="cs-body">
+              Shivane had run a food stall, built a sports page, pitched a business idea and taken on research.
+              Behind them was a student eager to learn by doing.
             </p>
-          </div>
 
-          <div className="cs-p1-grid">
-            <div className="cs-p1-left">
-              <p className="cs-eyebrow">The starting point</p>
-              <h3>Many interests in search of one story</h3>
-              <p className="cs-body">
-                Shivane had run a food stall, built a sports page, pitched a business idea and taken on research.
-                Behind them was a student eager to learn by doing.
-              </p>
-
+            <div className="cs-asks-grid">
               <div className="cs-ask-card cs-ask-navy">
                 <h4>The parents’ ask</h4>
                 <p>A debt-free degree for their son, without a significant financial burden on the family.</p>
@@ -299,87 +277,86 @@ export function CaseStudiesSection() {
                 <p>A prestigious, well-recognised university that matched his academic profile and ambitions.</p>
               </div>
             </div>
-
-            <aside className="cs-profile-card">
-              <div className="cs-profile-head">
-                <div className="cs-profile-avatar">
-                  <User size={34} />
-                </div>
-                <div>
-                  <strong>Shivane K.</strong>
-                  <span>Class of 2027</span>
-                </div>
-              </div>
-
-              <dl className="cs-profile-meta">
-                <div>
-                  <dt>Accepted to</dt>
-                  <dd>12 US universities, including Case Western Reserve, Miami and Minnesota</dd>
-                </div>
-                <div>
-                  <dt>Target field</dt>
-                  <dd>Business, entrepreneurship and economics</dd>
-                </div>
-                <div>
-                  <dt>Academics</dt>
-                  <dd>
-                    <ul>
-                      <li>IB Diploma</li>
-                      <li>Higher Level Business Management, Economics, Mathematics</li>
-                    </ul>
-                  </dd>
-                </div>
-                <div>
-                  <dt>Activities</dt>
-                  <dd>
-                    <ul>
-                      <li>Research</li>
-                      <li>Entrepreneurship</li>
-                      <li>Sports media</li>
-                      <li>Student leadership</li>
-                    </ul>
-                  </dd>
-                </div>
-                <div>
-                  <dt>Location</dt>
-                  <dd>India</dd>
-                </div>
-                <div>
-                  <dt>Future plans</dt>
-                  <dd>Business owner</dd>
-                </div>
-              </dl>
-            </aside>
           </div>
 
-          <PageFooter page={1} />
-        </article>
+          <aside className="cs-profile-card">
+            <div className="cs-profile-head">
+              <div className="cs-profile-avatar">
+                <User size={32} />
+              </div>
+              <div>
+                <strong>Shivane K.</strong>
+                <span>Class of 2027</span>
+              </div>
+            </div>
 
-        {/* PAGE 2 / 8 */}
-        <article className="cs-page" id="cs-page-2">
-          <PageHeader label="OUR STRATEGY" />
+            <dl className="cs-profile-meta">
+              <div>
+                <dt>Accepted to</dt>
+                <dd>12 US universities, including Case Western Reserve, Miami and Minnesota</dd>
+              </div>
+              <div>
+                <dt>Target field</dt>
+                <dd>Business, entrepreneurship and economics</dd>
+              </div>
+              <div>
+                <dt>Academics</dt>
+                <dd>
+                  <ul>
+                    <li>IB Diploma</li>
+                    <li>Higher Level Business Management, Economics, Mathematics</li>
+                  </ul>
+                </dd>
+              </div>
+              <div>
+                <dt>Activities</dt>
+                <dd>
+                  <ul>
+                    <li>Research</li>
+                    <li>Entrepreneurship</li>
+                    <li>Sports media</li>
+                    <li>Student leadership</li>
+                  </ul>
+                </dd>
+              </div>
+              <div>
+                <dt>Location</dt>
+                <dd>India</dd>
+              </div>
+              <div>
+                <dt>Future plans</dt>
+                <dd>Business owner</dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+      </section>
 
-          <p className="cs-eyebrow">Lets Unbound’s strategy</p>
+      {/* OUR STRATEGY */}
+      <section className="cs-section cs-section-alt" id="cs-strategy">
+        <div className="cs-section-head">
+          <p className="cs-eyebrow">Our strategy · Lets Unbound’s approach</p>
           <h3>Two asks, one balanced plan</h3>
           <p className="cs-body cs-body-wide">
             Our counselling team built the application list so that money and ambition were planned together.
           </p>
+        </div>
 
-          <div className="cs-strategy-list">
-            {strategySteps.map((step) => (
-              <div className="cs-strategy-row" key={step.num}>
-                <div className="cs-strategy-num">{step.num}</div>
-                <div className="cs-strategy-copy">
-                  <h4>{step.title}</h4>
-                  <p>{step.body}</p>
-                </div>
+        <div className="cs-strategy-grid">
+          {strategySteps.map((step) => (
+            <div className="cs-strategy-card" key={step.num}>
+              <div className="cs-strategy-num">{step.num}</div>
+              <div className="cs-strategy-copy">
+                <h4>{step.title}</h4>
+                <p>{step.body}</p>
               </div>
-            ))}
-          </div>
+            </div>
+          ))}
+        </div>
 
-          <p className="cs-eyebrow cs-outcome-eyebrow">Outcome</p>
+        <div className="cs-outcome-split">
           <div className="cs-outcome-gold">
-            <span>An ambitious university on his list</span>
+            <span className="cs-outcome-kicker">OUTCOME · AN AMBITIOUS UNIVERSITY ON HIS LIST</span>
             <strong>Admitted to Case Western Reserve University</strong>
             <p>His aspiration and the family’s financial priorities were pursued through one strategy.</p>
           </div>
@@ -391,304 +368,284 @@ export function CaseStudiesSection() {
               graduating debt-free at the centre of the admissions strategy.
             </p>
           </div>
+        </div>
+      </section>
 
-          <PageFooter page={2} />
-        </article>
+      {/* THE SOLUTION */}
+      <section className="cs-section" id="cs-solution">
+        <div className="cs-p3-top">
+          <div>
+            <p className="cs-eyebrow">The solution</p>
+            <h3>Building the “Observe, Question, Build” story</h3>
+            <p className="cs-body">
+              The answer was not another activity. It was a habit that already ran through his work.
+            </p>
+          </div>
+          <div className="cs-p3-quote">
+            He looks closely, asks why, then <span>makes something.</span>
+          </div>
+        </div>
 
-        {/* PAGE 3 / 8 */}
-        <article className="cs-page" id="cs-page-3">
-          <PageHeader label="THE SOLUTION" />
+        <div className="cs-divider" />
 
-          <div className="cs-p3-top">
-            <div>
-              <p className="cs-eyebrow">The solution</p>
-              <h3>Building the “Observe, Question, Build” story</h3>
-              <p className="cs-body">
-                The answer was not another activity. It was a habit that already ran through his work.
-              </p>
+        <div className="cs-weaving">
+          <p className="cs-eyebrow">How Lets Unbound helped</p>
+          <h3 className="cs-center-h3">Weaving the story together</h3>
+
+          <div className="cs-flow-grid">
+            <div className="cs-flow-step">
+              <div className="cs-flow-icon">
+                <Eye size={22} />
+              </div>
+              <h4>Observe</h4>
+              <p>Watched what customers asked for during his internship.</p>
             </div>
-            <div className="cs-p3-quote">
-              He looks closely, asks why, then <span>makes something.</span>
+            <div className="cs-flow-step">
+              <div className="cs-flow-icon">
+                <HelpCircle size={22} />
+              </div>
+              <h4>Question</h4>
+              <p>Asked whether food labels can be trusted.</p>
+            </div>
+            <div className="cs-flow-step">
+              <div className="cs-flow-icon">
+                <Layers size={22} />
+              </div>
+              <h4>Build</h4>
+              <p>Made a wellbeing website, a sports community and a food stall.</p>
             </div>
           </div>
+        </div>
 
-          <div className="cs-divider" />
+        <div className="cs-divider" />
 
-          <div className="cs-weaving">
-            <p className="cs-eyebrow">How Lets Unbound helped</p>
-            <h3 className="cs-center-h3">Weaving the story together</h3>
-
-            <div className="cs-flow-grid">
-              <div className="cs-flow-step">
-                <div className="cs-flow-icon">
-                  <Eye size={22} />
-                </div>
-                <h4>Observe</h4>
-                <p>Watched what customers asked for during his internship.</p>
-              </div>
-              <div className="cs-flow-step">
-                <div className="cs-flow-icon">
-                  <HelpCircle size={22} />
-                </div>
-                <h4>Question</h4>
-                <p>Asked whether food labels can be trusted.</p>
-              </div>
-              <div className="cs-flow-step">
-                <div className="cs-flow-icon">
-                  <Layers size={22} />
-                </div>
-                <h4>Build</h4>
-                <p>Made a wellbeing website, a sports community and a food stall.</p>
-              </div>
-            </div>
+        <div className="cs-p3-bottom">
+          <div>
+            <p className="cs-eyebrow">Academics at a glance</p>
+            <h3>An IB course built around business</h3>
+            <p className="cs-body">
+              His subjects and his work beyond class showed how ready he is to study business.
+            </p>
           </div>
 
-          <div className="cs-divider" />
-
-          <div className="cs-p3-bottom">
-            <div>
-              <p className="cs-eyebrow">Academics at a glance</p>
-              <h3>An IB course built around business</h3>
-              <p className="cs-body">
-                His subjects and his work beyond class showed how ready he is to study business.
-              </p>
-            </div>
-
-            <div>
-              <p className="cs-ib-heading">IB subjects</p>
-              <div className="cs-ib-grid">
-                {ibSubjects.map((sub) => (
-                  <div className="cs-ib-card" key={`${sub.level}-${sub.name}`}>
-                    <strong>{sub.level}</strong>
-                    <span>{sub.name}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          <PageFooter page={3} />
-        </article>
-
-        {/* PAGE 4 / 8 */}
-        <article className="cs-page" id="cs-page-4">
-          <PageHeader label="LEARNING BEYOND SCHOOL" />
-
-          <p className="cs-eyebrow">Learning beyond school</p>
-          <h3>Summers that tested his interests</h3>
-
-          <div className="cs-timeline">
-            {summerTimeline.map((item) => {
-              const Icon = item.icon
-              return (
-                <div className={`cs-tl-row ${item.featured ? 'featured' : ''}`} key={`${item.year}-${item.title}`}>
-                  <div className="cs-tl-date">
-                    <strong>{item.year}</strong>
-                    <span>{item.period}</span>
-                  </div>
-                  <div className="cs-tl-node">
-                    <Icon size={20} />
-                  </div>
-                  <div className="cs-tl-card">
-                    <h4>{item.title}</h4>
-                    <p>{item.body}</p>
-                  </div>
-                </div>
-              )
-            })}
-          </div>
-
-          <PageFooter page={4} />
-        </article>
-
-        {/* PAGE 5 / 8 */}
-        <article className="cs-page" id="cs-page-5">
-          <PageHeader label="BEYOND THE CLASSROOM" />
-
-          <div className="cs-p5-split">
-            <div>
-              <p className="cs-eyebrow">Extracurriculars amplified</p>
-              <h3>Ideas he tried in the real world</h3>
-            </div>
-
-            <div className="cs-ec-list">
-              {extracurriculars.map((item) => (
-                <div className="cs-ec-row" key={item.category}>
-                  <span className="cs-ec-cat">{item.category}</span>
-                  <div>
-                    <h4>{item.title}</h4>
-                    <p>{item.body}</p>
-                  </div>
+          <div>
+            <p className="cs-ib-heading">IB subjects</p>
+            <div className="cs-ib-grid">
+              {ibSubjects.map((sub) => (
+                <div className="cs-ib-card" key={`${sub.level}-${sub.name}`}>
+                  <strong>{sub.level}</strong>
+                  <span>{sub.name}</span>
                 </div>
               ))}
             </div>
           </div>
+        </div>
+      </section>
 
-          <div className="cs-p5-split cs-p5-highlights">
-            <div>
-              <p className="cs-eyebrow">Top highlights</p>
-              <h3>Moments that stand out</h3>
+      {/* LEARNING BEYOND SCHOOL */}
+      <section className="cs-section cs-section-alt" id="cs-summers">
+        <div className="cs-section-head">
+          <p className="cs-eyebrow">Learning beyond school</p>
+          <h3>Summers that tested his interests</h3>
+        </div>
+
+        <div className="cs-timeline">
+          {summerTimeline.map((item) => {
+            const Icon = item.icon
+            return (
+              <div className={`cs-tl-row ${item.featured ? 'featured' : ''}`} key={`${item.year}-${item.title}`}>
+                <div className="cs-tl-date">
+                  <strong>{item.year}</strong>
+                  <span>{item.period}</span>
+                </div>
+                <div className="cs-tl-node">
+                  <Icon size={20} />
+                </div>
+                <div className="cs-tl-card">
+                  <h4>{item.title}</h4>
+                  <p>{item.body}</p>
+                </div>
+              </div>
+            )
+          })}
+        </div>
+      </section>
+
+      {/* BEYOND THE CLASSROOM */}
+      <section className="cs-section" id="cs-extracurriculars">
+        <div className="cs-p5-split">
+          <div>
+            <p className="cs-eyebrow">Beyond the classroom · Extracurriculars amplified</p>
+            <h3>Ideas he tried in the real world</h3>
+          </div>
+
+          <div className="cs-ec-list">
+            {extracurriculars.map((item) => (
+              <div className="cs-ec-row" key={item.category}>
+                <span className="cs-ec-cat">{item.category}</span>
+                <div>
+                  <h4>{item.title}</h4>
+                  <p>{item.body}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="cs-divider" />
+
+        <div className="cs-highlights-wrap">
+          <p className="cs-eyebrow">Top highlights</p>
+          <h3>Moments that stand out</h3>
+          <div className="cs-highlight-grid">
+            <div className="cs-highlight-card navy">
+              <Trophy size={22} />
+              <div>
+                <span>IIT Madras, Young CEO Program</span>
+                <strong>Winner, Best Business Idea</strong>
+              </div>
             </div>
-
-            <div className="cs-highlight-stack">
-              <div className="cs-highlight-card navy">
-                <Trophy size={22} />
-                <div>
-                  <span>IIT Madras, Young CEO Program</span>
-                  <strong>Winner, Best Business Idea</strong>
-                </div>
+            <div className="cs-highlight-card gold">
+              <Trophy size={22} />
+              <div>
+                <span>With a Cornell professor</span>
+                <strong>Published research article</strong>
               </div>
-              <div className="cs-highlight-card gold">
-                <Trophy size={22} />
-                <div>
-                  <span>With a Cornell professor</span>
-                  <strong>Published research article</strong>
-                </div>
-              </div>
-              <div className="cs-highlight-card royal">
-                <Trophy size={22} />
-                <div>
-                  <span>Lesportify sports community</span>
-                  <strong>11,000 followers in four months</strong>
-                </div>
+            </div>
+            <div className="cs-highlight-card royal">
+              <Trophy size={22} />
+              <div>
+                <span>Lesportify sports community</span>
+                <strong>11,000 followers in four months</strong>
               </div>
             </div>
           </div>
+        </div>
+      </section>
 
-          <PageFooter page={5} />
-        </article>
-
-        {/* PAGE 6 / 8 */}
-        <article className="cs-page" id="cs-page-6">
-          <PageHeader label="PROFILE TRANSFORMATION" />
-
+      {/* PROFILE TRANSFORMATION */}
+      <section className="cs-section cs-section-alt" id="cs-transformation">
+        <div className="cs-section-head">
           <p className="cs-eyebrow">Profile transformation</p>
           <h3>How the application came together</h3>
           <p className="cs-body cs-body-wide">
             The experiences stayed the same. What changed was how clearly they spoke to one another.
           </p>
+        </div>
 
-          <div className="cs-transform-wrap">
-            <table className="cs-transform-table">
-              <thead>
-                <tr>
-                  <th>Element</th>
-                  <th>Before</th>
-                  <th className="after-head">After</th>
+        <div className="cs-transform-wrap">
+          <table className="cs-transform-table">
+            <thead>
+              <tr>
+                <th>Element</th>
+                <th>Before</th>
+                <th className="after-head">After</th>
+              </tr>
+            </thead>
+            <tbody>
+              {transformationRows.map((row) => (
+                <tr key={row.element}>
+                  <td className="elem-col">{row.element}</td>
+                  <td>{row.before}</td>
+                  <td className="after-col">{row.after}</td>
                 </tr>
-              </thead>
-              <tbody>
-                {transformationRows.map((row) => (
-                  <tr key={row.element}>
-                    <td className="elem-col">{row.element}</td>
-                    <td>{row.before}</td>
-                    <td className="after-col">{row.after}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-
-          <PageFooter page={6} />
-        </article>
-
-        {/* PAGE 7 / 8 */}
-        <article className="cs-page" id="cs-page-7">
-          <PageHeader label="THE RESULT" />
-
-          <div className="cs-result-banner">
-            <span className="cs-ring-decor" aria-hidden="true" />
-            <div className="cs-result-num">12</div>
-            <div>
-              <h3>Twelve university offers</h3>
-              <p>
-                Including Case Western Reserve University, an ambitious choice. Several came with scholarships, an
-                encouraging step towards avoiding debt. The family is now weighing its options.
-              </p>
-            </div>
-          </div>
-
-          <div className="cs-tiers-head">
-            <h3>Twelve offers across two tiers</h3>
-            <p>Tiers are a Lets Unbound working view, not an official ranking.</p>
-          </div>
-
-          <div className="cs-tier-box tier1">
-            <span>TIER 1</span>
-            <div className="cs-tier-grid">
-              {tier1Offers.map((uni) => (
-                <div className="cs-tier-pill" key={uni}>
-                  {uni}
-                </div>
               ))}
-            </div>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      {/* THE RESULT */}
+      <section className="cs-section" id="cs-result">
+        <div className="cs-result-banner">
+          <span className="cs-ring-decor" aria-hidden="true" />
+          <div className="cs-result-num">12</div>
+          <div>
+            <p className="cs-hero-eyebrow">THE RESULT</p>
+            <h3>Twelve university offers</h3>
+            <p>
+              Including Case Western Reserve University, an ambitious choice. Several came with scholarships, an
+              encouraging step towards avoiding debt. The family is now weighing its options.
+            </p>
           </div>
+        </div>
 
-          <div className="cs-tier-box tier2">
-            <span>TIER 2</span>
-            <div className="cs-tier-grid">
-              {tier2Offers.map((uni) => (
-                <div className="cs-tier-pill" key={uni}>
-                  {uni}
-                </div>
-              ))}
-            </div>
+        <div className="cs-tiers-head">
+          <h3>Twelve offers across two tiers</h3>
+          <p>Tiers are a Lets Unbound working view, not an official ranking.</p>
+        </div>
+
+        <div className="cs-tier-box tier1">
+          <span>TIER 1</span>
+          <div className="cs-tier-grid">
+            {tier1Offers.map((uni) => (
+              <div className="cs-tier-pill" key={uni}>
+                {uni}
+              </div>
+            ))}
           </div>
+        </div>
 
-          <h3 className="cs-showed-title">What the application showed</h3>
-          <div className="cs-showed-grid">
-            <div className="cs-showed-card">
-              <span>01</span>
-              <h4>Curiosity</h4>
-              <p>He starts with a question and follows it into research.</p>
-            </div>
-            <div className="cs-showed-card">
-              <span>02</span>
-              <h4>Initiative</h4>
-              <p>He turns ideas into a stall, a community and a website.</p>
-            </div>
-            <div className="cs-showed-card">
-              <span>03</span>
-              <h4>Direction</h4>
-              <p>Business and consumer behaviour link his work to his future plans.</p>
-            </div>
+        <div className="cs-tier-box tier2">
+          <span>TIER 2</span>
+          <div className="cs-tier-grid">
+            {tier2Offers.map((uni) => (
+              <div className="cs-tier-pill" key={uni}>
+                {uni}
+              </div>
+            ))}
           </div>
+        </div>
 
-          <PageFooter page={7} />
-        </article>
+        <h3 className="cs-showed-title">What the application showed</h3>
+        <div className="cs-showed-grid">
+          <div className="cs-showed-card">
+            <span>01</span>
+            <h4>Curiosity</h4>
+            <p>He starts with a question and follows it into research.</p>
+          </div>
+          <div className="cs-showed-card">
+            <span>02</span>
+            <h4>Initiative</h4>
+            <p>He turns ideas into a stall, a community and a website.</p>
+          </div>
+          <div className="cs-showed-card">
+            <span>03</span>
+            <h4>Direction</h4>
+            <p>Business and consumer behaviour link his work to his future plans.</p>
+          </div>
+        </div>
+      </section>
 
-        {/* PAGE 8 / 8 */}
-        <article className="cs-page" id="cs-page-8">
-          <PageHeader label="IN CONVERSATION" />
-
+      {/* IN CONVERSATION */}
+      <section className="cs-section cs-section-alt" id="cs-conversation">
+        <div className="cs-section-head">
           <p className="cs-eyebrow">Behind the scenes</p>
           <h3>In conversation with Shivane</h3>
+        </div>
 
-          <section className="cs-qa-list" aria-label="In conversation with Shivane">
-            {interviewQuestions.map((question, idx) => (
-              <details className="cs-qa-item" key={idx}>
-                <summary>
-                  <span className="cs-qa-num">{String(idx + 1).padStart(2, '0')}</span>
-                  <span className="cs-qa-q">{question}</span>
-                  <ChevronDown size={18} className="cs-qa-chevron" aria-hidden="true" />
-                </summary>
-                <div className="cs-qa-a">
-                  Interview response recorded in the full student feature. Reach out to Lets Unbound to read the
-                  complete Q&amp;A transcript.
-                </div>
-              </details>
-            ))}
-          </section>
+        <div className="cs-qa-list">
+          {interviewQuestions.map((question, idx) => (
+            <details className="cs-qa-item" key={idx}>
+              <summary>
+                <span className="cs-qa-num">{String(idx + 1).padStart(2, '0')}</span>
+                <span className="cs-qa-q">{question}</span>
+                <ChevronDown size={18} className="cs-qa-chevron" aria-hidden="true" />
+              </summary>
+              <div className="cs-qa-a">
+                Interview response recorded in the full student feature. Reach out to Lets Unbound to read the complete
+                Q&amp;A transcript.
+              </div>
+            </details>
+          ))}
+        </div>
 
-          <div className="cs-cta-banner">
-            <span className="cs-ring-decor" aria-hidden="true" />
-            <h3>Is your child next?</h3>
-            <p>Talk to Lets Unbound about building your child’s story.</p>
-          </div>
-
-          <PageFooter page={8} />
-        </article>
-      </div>
+        <div className="cs-cta-banner">
+          <span className="cs-ring-decor" aria-hidden="true" />
+          <h3>Is your child next?</h3>
+          <p>Talk to Lets Unbound about building your child’s story.</p>
+        </div>
+      </section>
     </div>
   )
 }
