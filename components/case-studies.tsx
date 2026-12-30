@@ -3,7 +3,6 @@
 import { useState } from 'react'
 import {
   Briefcase,
-  ChevronDown,
   Eye,
   Heart,
   HelpCircle,
@@ -24,7 +23,6 @@ const navSections = [
   { id: 'cs-extracurriculars', label: 'Extracurriculars' },
   { id: 'cs-transformation', label: 'Transformation' },
   { id: 'cs-result', label: 'Results' },
-  { id: 'cs-conversation', label: 'Q&A' },
 ]
 
 const strategySteps = [
@@ -202,19 +200,6 @@ const tier2Offers = [
   'DePauw University',
   'Michigan State University',
   'University of Houston',
-]
-
-const interviewQuestions = [
-  'Could you tell us a little about yourself and how your interest in business, entrepreneurship and innovation developed?',
-  'How would you describe your experience with the IB Diploma? Were there any subjects or academic experiences that particularly influenced your interests?',
-  'You have explored several areas, from entrepreneurship and sports media to research. How did you identify the common thread connecting these experiences?',
-  'How did your journey with Lets Unbound begin, and what were the key aspects of your university application strategy?',
-  'What role did Lets Unbound play in helping you strengthen your extracurricular profile and present your achievements effectively?',
-  'How did you approach your university applications, particularly the essays, admission tests and overall application requirements?',
-  'What was the most challenging part of your university application journey, and how did you navigate it?',
-  'Looking back at your application journey, which achievement or experience are you most proud of, and why?',
-  'How do you see your interests in business and entrepreneurship evolving over the next five years? What would you like to accomplish?',
-  'What would you tell students who feel uncertain about their academic scores or are struggling to identify what makes their profile stand out?',
 ]
 
 export function CaseStudiesSection() {
@@ -614,30 +599,6 @@ export function CaseStudiesSection() {
             <h4>Direction</h4>
             <p>Business and consumer behaviour link his work to his future plans.</p>
           </div>
-        </div>
-      </section>
-
-      {/* IN CONVERSATION */}
-      <section className="cs-section cs-section-alt" id="cs-conversation">
-        <div className="cs-section-head">
-          <p className="cs-eyebrow">Behind the scenes</p>
-          <h3>In conversation with Shivane</h3>
-        </div>
-
-        <div className="cs-qa-list">
-          {interviewQuestions.map((question, idx) => (
-            <details className="cs-qa-item" key={idx}>
-              <summary>
-                <span className="cs-qa-num">{String(idx + 1).padStart(2, '0')}</span>
-                <span className="cs-qa-q">{question}</span>
-                <ChevronDown size={18} className="cs-qa-chevron" aria-hidden="true" />
-              </summary>
-              <div className="cs-qa-a">
-                Interview response recorded in the full student feature. Reach out to Lets Unbound to read the complete
-                Q&amp;A transcript.
-              </div>
-            </details>
-          ))}
         </div>
 
         <div className="cs-cta-banner">
