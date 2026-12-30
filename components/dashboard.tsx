@@ -5,11 +5,12 @@ import { Award, Building2, ExternalLink, GraduationCap, Search } from 'lucide-re
 import type { Admission, CompetitionAdmission, SummerProgramAdmission } from '@/lib/types'
 import { maskName } from '@/lib/mask-name'
 import { countryFlag } from '@/lib/countries'
+import { CaseStudiesSection } from '@/components/case-studies'
 
 type Props = { admissions: Admission[]; summerAdmissions: SummerProgramAdmission[]; competitionAdmissions: CompetitionAdmission[] }
 
 export function AdmissionsDashboard({ admissions, summerAdmissions, competitionAdmissions }: Props) {
-  const [section, setSection] = useState<'university' | 'summer' | 'competition'>('university')
+  const [section, setSection] = useState<'university' | 'summer' | 'competition' | 'case-studies'>('university')
   const [view, setView] = useState<'students' | 'colleges'>('students')
   const [query, setQuery] = useState('')
   const [country, setCountry] = useState('All countries')
@@ -26,12 +27,16 @@ export function AdmissionsDashboard({ admissions, summerAdmissions, competitionA
   const competitionFiltered = useMemo(() => competitionAdmissions.filter(x => (country === 'All countries' || x.country === country) && `${x.competition} ${x.country} ${x.competition_country} ${x.grade} ${x.result_award}`.toLowerCase().includes(query.toLowerCase())), [competitionAdmissions, country, query])
 
   useEffect(() => {
-    const change = (event: Event) => { const next = (event as CustomEvent<'university' | 'summer' | 'competition'>).detail; if (next === 'university' || next === 'summer' || next === 'competition') { setSection(next); setCountry('All countries'); setQuery('') } }
+    const change = (event: Event) => { const next = (event as CustomEvent<'university' | 'summer' | 'competition' | 'case-studies'>).detail; if (next === 'university' || next === 'summer' || next === 'competition' || next === 'case-studies') { setSection(next); setCountry('All countries'); setQuery('') } }
     window.addEventListener('admissions-section-change', change)
     return () => window.removeEventListener('admissions-section-change', change)
   }, [])
 
   const countryOptions = section === 'university' ? countries : section === 'summer' ? summerCountries : competitionCountries
+
+  if (section === 'case-studies') {
+    return <section className="dashboard-shell dashboard-content" key={section}><CaseStudiesSection /></section>
+  }
 
   return <section className="dashboard-shell dashboard-content" key={section}>
     <div className="stats">
