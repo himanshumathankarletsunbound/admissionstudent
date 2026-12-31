@@ -152,6 +152,10 @@
 .cs-result-num { font: 800 clamp(62px, 8vw, 88px)/.95 'DM Sans', sans-serif; color: #f5bd00; letter-spacing: -2px; flex: 0 0 auto; }
 .cs-result-banner h3 { color: #fff; margin-bottom: 8px; }
 .cs-result-banner p { margin: 0; font: 400 15px/1.55 'DM Sans', sans-serif; color: #e5e8f8; max-width: 620px; position: relative; z-index: 1; }
+.cs-result-content { position: relative; z-index: 1; }
+.cs-result-highlight { margin-top: 16px; background: #f5bd00; color: #1f2c7a; border-radius: 12px; padding: 14px 18px; max-width: 620px; display: grid; gap: 4px; }
+.cs-result-highlight p { color: #1f2c7a; font: 600 14.5px/1.45 'DM Sans', sans-serif; margin: 0; }
+.cs-result-highlight strong { color: #1f2c7a; font: 800 15px/1.45 'DM Sans', sans-serif; }
 
 .cs-tiers-head { margin-bottom: 14px; }
 .cs-tiers-head h3 { margin-bottom: 4px; }

@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { maskName } from '@/lib/mask-name'
 import {
   Briefcase,
   Eye,
@@ -203,6 +204,8 @@ const tier2Offers = [
 
 export function CaseStudiesSection() {
   const [activeJump, setActiveJump] = useState('cs-overview')
+  const maskedFullName = maskName('Shivane K.')
+  const maskedFirstName = maskName('Shivane')
 
   function jumpTo(id: string) {
     setActiveJump(id)
@@ -214,7 +217,7 @@ export function CaseStudiesSection() {
       <div className="cs-subnav">
         <div className="cs-subnav-title">
           <span className="cs-toolbar-badge">STUDENT CASE STUDY · FALL 2027</span>
-          <strong>Shivane K. — From Curious Student to Young Entrepreneur</strong>
+          <strong>{maskedFullName} — From Curious Student to Young Entrepreneur</strong>
         </div>
         <nav className="cs-jump-nav" aria-label="Case study sections">
           {navSections.map((item) => (
@@ -246,7 +249,7 @@ export function CaseStudiesSection() {
             <p className="cs-eyebrow">The starting point</p>
             <h3>Many interests in search of one story</h3>
             <p className="cs-body">
-              Shivane had run a food stall, built a sports page, pitched a business idea and taken on research.
+              {maskedFirstName} had run a food stall, built a sports page, pitched a business idea and taken on research.
               Behind them was a student eager to learn by doing.
             </p>
 
@@ -257,7 +260,7 @@ export function CaseStudiesSection() {
               </div>
 
               <div className="cs-ask-card cs-ask-cream">
-                <h4>Shivane’s ask</h4>
+                <h4>{maskedFirstName}’s ask</h4>
                 <p>A prestigious, well-recognised university that matched his academic profile and ambitions.</p>
               </div>
             </div>
@@ -266,7 +269,7 @@ export function CaseStudiesSection() {
           <aside className="cs-profile-card">
             <div className="cs-profile-head">
               <div>
-                <strong>Shivane K.</strong>
+                <strong>{maskedFullName}</strong>
                 <span>Class of 2027</span>
               </div>
             </div>
@@ -345,7 +348,7 @@ export function CaseStudiesSection() {
           <div className="cs-callout-navy">
             <span className="cs-ring-decor" aria-hidden="true" />
             <p>
-              Lets Unbound helped Shivane pursue a prestigious university education while keeping his family’s goal of
+              Lets Unbound helped {maskedFirstName} pursue a prestigious university education while keeping his family’s goal of
               graduating debt-free at the centre of the admissions strategy.
             </p>
           </div>
@@ -541,13 +544,17 @@ export function CaseStudiesSection() {
         <div className="cs-result-banner">
           <span className="cs-ring-decor" aria-hidden="true" />
           <div className="cs-result-num">12</div>
-          <div>
+          <div className="cs-result-content">
             <p className="cs-hero-eyebrow">THE RESULT</p>
             <h3>Twelve university offers</h3>
             <p>
               Including Case Western Reserve University, an ambitious choice. Several came with scholarships, an
               encouraging step towards avoiding debt. The family is now weighing its options.
             </p>
+            <div className="cs-result-highlight">
+              <p>{maskedFirstName} got 30k in scholarships and rest as aid.</p>
+              <strong>100% tuition free - that was the goal parent had reached out to us.</strong>
+            </div>
           </div>
         </div>
 
